@@ -2,6 +2,8 @@
   color-scheme: dark;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 
+  /* 입력창과 버튼의 포커스 링이 테마 배경에서 선명하게 보이는 색 */
+  --focus-ring: #fff;
   --body-color: #f7f8fc;
   --body-bg: radial-gradient(ellipse at 12% 12%, #344c83 0, transparent 38%), radial-gradient(ellipse at 88% 24%, #55417a 0, transparent 35%), linear-gradient(150deg, #111a2a, #171725 58%, #242238);
   --blob-left: #5da9ff;
@@ -43,8 +45,6 @@
   --lucky-input-border: #ffffff2b;
   --lucky-input-color: #ffffff;
   --lucky-input-placeholder: #767d93;
-  --lucky-input-focus-border: #a56bdc;
-  --lucky-input-focus-shadow: 0 0 0 3px rgba(165, 107, 220, 0.3);
 
   --lucky-btn-sub-bg: #ffffff14;
   --lucky-btn-sub-border: #ffffff24;
@@ -90,6 +90,7 @@
 [data-theme="light"] {
   color-scheme: light;
 
+  --focus-ring: #342166;
   --body-color: #1a2035;
   --body-bg: radial-gradient(ellipse at 12% 12%, #cce0ff 0, transparent 42%), radial-gradient(ellipse at 88% 20%, #f0d6fc 0, transparent 38%), linear-gradient(150deg, #edf2fa, #f7f9fd 54%, #e9eefa);
   --blob-left: #70aeff;
@@ -131,8 +132,6 @@
   --lucky-input-border: rgba(0, 0, 0, 0.14);
   --lucky-input-color: #0f172a;
   --lucky-input-placeholder: #94a3b8;
-  --lucky-input-focus-border: #8b5cf6;
-  --lucky-input-focus-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
 
   --lucky-btn-sub-bg: rgba(255, 255, 255, 0.9);
   --lucky-btn-sub-border: rgba(0, 0, 0, 0.12);
@@ -292,8 +291,9 @@ body::after {
   transform: translateY(0);
 }
 
-.theme-toggle:focus-visible {
-  outline: 2px solid #8173ec;
+.theme-toggle:focus-visible,
+#lucky-number:focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -440,13 +440,8 @@ h1 {
   font-size: 15px;
   font-weight: 700;
   outline: none;
-  transition: border-color .2s, box-shadow .2s, background .3s, color .3s;
+  transition: background .3s, color .3s;
   font-family: inherit;
-}
-
-#lucky-number:focus {
-  border-color: var(--lucky-input-focus-border);
-  box-shadow: var(--lucky-input-focus-shadow);
 }
 
 #lucky-number::placeholder {
@@ -489,7 +484,7 @@ h1 {
   transform: translateY(-1px);
   background: var(--lucky-btn-sub-hover-bg);
   border-color: var(--lucky-btn-sub-hover-border);
-  color: var(--lucky-btn-sub-hover-text);
+  color: var(--lucky-btn-sub-hover-color);
 }
 
 .lucky-btn-sub:active {
@@ -605,7 +600,7 @@ h1 {
   outline: 2.5px solid var(--ball-lucky-outline);
   outline-offset: 2px;
   box-shadow: var(--ball-shadow), var(--ball-lucky-shadow);
-  transform: scale(1.05);
+  scale: 1.05;
   z-index: 2;
   animation: pop .4s both, luckyGlow 2.2s infinite ease-in-out;
 }
@@ -669,7 +664,7 @@ h1 {
 }
 
 #generate:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
