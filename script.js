@@ -97,14 +97,6 @@ if (luckyClearBtn) {
 }
 
 if (luckyInput) {
-  // 숫자 입력은 마우스로 눌러도 브라우저가 :focus-visible로 처리한다.
-  luckyInput.addEventListener('pointerdown', event => {
-    luckyInput.classList.toggle('mouse-focus', event.pointerType === 'mouse');
-  });
-  const clearMouseFocus = () => luckyInput.classList.remove('mouse-focus');
-  luckyInput.addEventListener('blur', clearMouseFocus);
-  luckyInput.addEventListener('keydown', clearMouseFocus);
-
   luckyInput.addEventListener('input', () => {
     const val = parseInt(luckyInput.value, 10);
     if (val > 45) luckyInput.value = 45;

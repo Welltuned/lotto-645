@@ -1,8 +1,9 @@
 :root {
   color-scheme: dark;
-  --focus-ring: #fff;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 
+  /* 입력창과 버튼의 포커스 링이 테마 배경에서 선명하게 보이는 색 */
+  --focus-ring: #fff;
   --body-color: #f7f8fc;
   --body-bg: radial-gradient(ellipse at 12% 12%, #344c83 0, transparent 38%), radial-gradient(ellipse at 88% 24%, #55417a 0, transparent 35%), linear-gradient(150deg, #111a2a, #171725 58%, #242238);
   --blob-left: #5da9ff;
@@ -88,8 +89,8 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --focus-ring: #342166;
 
+  --focus-ring: #342166;
   --body-color: #1a2035;
   --body-bg: radial-gradient(ellipse at 12% 12%, #cce0ff 0, transparent 42%), radial-gradient(ellipse at 88% 20%, #f0d6fc 0, transparent 38%), linear-gradient(150deg, #edf2fa, #f7f9fd 54%, #e9eefa);
   --blob-left: #70aeff;
@@ -291,7 +292,7 @@ body::after {
 }
 
 .theme-toggle:focus-visible,
-#lucky-number:focus-visible:not(.mouse-focus) {
+#lucky-number:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -439,7 +440,7 @@ h1 {
   font-size: 15px;
   font-weight: 700;
   outline: none;
-  transition: border-color .2s, box-shadow .2s, background .3s, color .3s;
+  transition: background .3s, color .3s;
   font-family: inherit;
 }
 
@@ -599,9 +600,9 @@ h1 {
   outline: 2.5px solid var(--ball-lucky-outline);
   outline-offset: 2px;
   box-shadow: var(--ball-shadow), var(--ball-lucky-shadow);
-  transform: scale(1.05);
+  scale: 1.05;
   z-index: 2;
-  animation: pop .4s backwards, luckyGlow 2.2s infinite ease-in-out;
+  animation: pop .4s both, luckyGlow 2.2s infinite ease-in-out;
 }
 
 .ball::before {
