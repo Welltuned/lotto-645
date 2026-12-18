@@ -309,19 +309,7 @@ body::after {
   transform: rotate(18deg) scale(1.15);
 }
 
-.sun-icon {
-  display: none;
-}
-
-.moon-icon {
-  display: inline-block;
-}
-
-[data-theme="light"] .sun-icon {
-  display: inline-block;
-}
-
-[data-theme="light"] .moon-icon {
+.theme-icon[hidden] {
   display: none;
 }
 
