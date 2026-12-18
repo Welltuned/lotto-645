@@ -6,18 +6,33 @@
   <meta name="theme-color" content="#10141f">
   <title>오늘의 행운 번호 · Lotto 6/45</title>
   <script>
-    (function () {
+    function readSavedTheme() {
       try {
-        var savedTheme = localStorage.getItem('lotto_theme');
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        var theme = savedTheme ? savedTheme : (prefersLight ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) {
-          meta.setAttribute('content', theme === 'light' ? '#edf1fa' : '#10141f');
-        }
-      } catch (e) {}
-    })();
+        const saved = localStorage.getItem('lotto_theme');
+        return saved === 'light' || saved === 'dark' ? saved : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#10141f' : '#edf1fa';
+
+      const toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        const action = isDark ? '화이트 모드로 전환' : '다크 모드로 전환';
+        toggle.setAttribute('aria-label', action);
+        toggle.title = action;
+        toggle.querySelector('.theme-mode-name').textContent = isDark ? '다크' : '화이트';
+        toggle.querySelector('.sun-icon').toggleAttribute('hidden', isDark);
+        toggle.querySelector('.moon-icon').toggleAttribute('hidden', !isDark);
+      }
+    }
+
+    const prefersLight = window.matchMedia?.('(prefers-color-scheme: light)').matches;
+    applyTheme(readSavedTheme() ?? (prefersLight ? 'light' : 'dark'));
   </script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -30,7 +45,7 @@
           <svg class="theme-icon moon-icon" viewBox="0 0 24 24" width="14" height="14" fill="#ffe27c" stroke="#ffe27c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="theme-icon sun-icon" viewBox="0 0 24 24" width="14" height="14" fill="#fbbf24" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="theme-icon sun-icon" hidden viewBox="0 0 24 24" width="14" height="14" fill="#fbbf24" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4.5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -43,6 +58,7 @@
           </svg>
           <span class="theme-label"><span class="theme-mode-name">다크</span><span class="theme-mode-word">모드</span></span>
         </button>
+        <script>applyTheme(document.documentElement.dataset.theme);</script>
         <span class="live">● &nbsp;LOTTO 6/45</span>
       </div>
     </div>
