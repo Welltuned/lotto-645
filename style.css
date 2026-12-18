@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --focus-ring: #fff;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 
   --body-color: #f7f8fc;
@@ -43,8 +44,6 @@
   --lucky-input-border: #ffffff2b;
   --lucky-input-color: #ffffff;
   --lucky-input-placeholder: #767d93;
-  --lucky-input-focus-border: #a56bdc;
-  --lucky-input-focus-shadow: 0 0 0 3px rgba(165, 107, 220, 0.3);
 
   --lucky-btn-sub-bg: #ffffff14;
   --lucky-btn-sub-border: #ffffff24;
@@ -89,6 +88,7 @@
 
 [data-theme="light"] {
   color-scheme: light;
+  --focus-ring: #342166;
 
   --body-color: #1a2035;
   --body-bg: radial-gradient(ellipse at 12% 12%, #cce0ff 0, transparent 42%), radial-gradient(ellipse at 88% 20%, #f0d6fc 0, transparent 38%), linear-gradient(150deg, #edf2fa, #f7f9fd 54%, #e9eefa);
@@ -131,8 +131,6 @@
   --lucky-input-border: rgba(0, 0, 0, 0.14);
   --lucky-input-color: #0f172a;
   --lucky-input-placeholder: #94a3b8;
-  --lucky-input-focus-border: #8b5cf6;
-  --lucky-input-focus-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
 
   --lucky-btn-sub-bg: rgba(255, 255, 255, 0.9);
   --lucky-btn-sub-border: rgba(0, 0, 0, 0.12);
@@ -292,8 +290,9 @@ body::after {
   transform: translateY(0);
 }
 
-.theme-toggle:focus-visible {
-  outline: 2px solid #8173ec;
+.theme-toggle:focus-visible,
+#lucky-number:focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -444,11 +443,6 @@ h1 {
   font-family: inherit;
 }
 
-#lucky-number:focus {
-  border-color: var(--lucky-input-focus-border);
-  box-shadow: var(--lucky-input-focus-shadow);
-}
-
 #lucky-number::placeholder {
   color: var(--lucky-input-placeholder);
   font-weight: 500;
@@ -489,7 +483,7 @@ h1 {
   transform: translateY(-1px);
   background: var(--lucky-btn-sub-hover-bg);
   border-color: var(--lucky-btn-sub-hover-border);
-  color: var(--lucky-btn-sub-hover-text);
+  color: var(--lucky-btn-sub-hover-color);
 }
 
 .lucky-btn-sub:active {
@@ -607,7 +601,7 @@ h1 {
   box-shadow: var(--ball-shadow), var(--ball-lucky-shadow);
   transform: scale(1.05);
   z-index: 2;
-  animation: pop .4s both, luckyGlow 2.2s infinite ease-in-out;
+  animation: pop .4s backwards, luckyGlow 2.2s infinite ease-in-out;
 }
 
 .ball::before {
@@ -669,7 +663,7 @@ h1 {
 }
 
 #generate:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
