@@ -15,15 +15,29 @@ function getLuckyNumber() {
   return null;
 }
 
-function makeGame(forcedLuckyNum = null) {
+function makeGame(forcedLuckyNum = null, excludedNumber = null) {
   const nums = new Set();
   if (forcedLuckyNum !== null) {
     nums.add(forcedLuckyNum);
   }
   while (nums.size < 6) {
-    nums.add(Math.floor(Math.random() * 45) + 1);
+    const number = Math.floor(Math.random() * 45) + 1;
+    if (number !== excludedNumber) nums.add(number);
   }
   return [...nums].sort((a, b) => a - b);
+}
+
+function shuffle(arr, rng = Math.random) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function pickLuckyGames() {
+  const count = Math.floor(Math.random() * 3) + 3;
+  return new Set(shuffle([1, 2, 3, 4, 5]).slice(0, count));
 }
 
 function generate() {
@@ -31,17 +45,11 @@ function generate() {
   const luckyNum = getLuckyNumber();
 
   // 행운의 숫자가 있으면 5게임 중 3~5게임(최소 3게임 보장)을 무작위로 선택하여 포함
-  const luckyGameIndices = new Set();
-  if (luckyNum !== null) {
-    // 3, 4, 5 게임 중 무작위 개수 결정 (최소 3게임 보장)
-    const targetCount = Math.floor(Math.random() * 3) + 3;
-    const shuffled = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
-    shuffled.slice(0, targetCount).forEach(idx => luckyGameIndices.add(idx));
-  }
+  const luckyGameIndices = luckyNum === null ? new Set() : pickLuckyGames();
 
   for (let i = 1; i <= 5; i++) {
     const shouldIncludeLucky = luckyGameIndices.has(i);
-    const gameNumbers = makeGame(shouldIncludeLucky ? luckyNum : null);
+    const gameNumbers = shouldIncludeLucky ? makeGame(luckyNum) : makeGame(null, luckyNum);
     const hasLuckyBall = luckyNum !== null && gameNumbers.includes(luckyNum);
 
     const row = document.createElement('div');
