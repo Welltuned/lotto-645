@@ -291,7 +291,7 @@ body::after {
 }
 
 .theme-toggle:focus-visible,
-#lucky-number:focus-visible {
+#lucky-number:focus-visible:not(.mouse-focus) {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
